@@ -1,0 +1,8 @@
+zh:
+  label_serial_number: 自动流水号
+
+  activerecord:
+    errors:
+      messages:
+        end_must_numeric_format_in_serial_number: "必须以数字流水号格式（如 {0000}）结尾"
+        invalid_format_in_serial_number: "包含无效的格式占位符"

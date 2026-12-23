@@ -1,0 +1,17 @@
+<%= javascript_tag do %>
+  (function() {
+    function removeSerialNumberInputs() {
+      document.querySelectorAll('input.serial_number_cf').forEach(function(element) {
+        if (element.parentElement) {
+          element.parentElement.remove();
+        }
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', removeSerialNumberInputs);
+    } else {
+      removeSerialNumberInputs();
+    }
+  })();
+<% end %>

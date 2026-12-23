@@ -1,20 +1,19 @@
 # 实例运行数据与密钥（不要提交）
 .env
 files/
-plugins/
-themes/
 themes_backup/
 config/configuration.yml
 backups/
 *.tar.gz
 *.log
 
-# 实例初始化模板与脚本保留在版本库
-!docker-compose.yml
-!.env.example
-!bootstrap.sh
-!config/configuration.yml.example
-!README.md
+# plugins 和 themes 已纳入版本库；忽略其中常见运行时/编辑器临时文件
+plugins/**/log/
+plugins/**/tmp/
+plugins/**/.DS_Store
+themes/**/.DS_Store
+*.swp
+*.swo
 
 # compose 备份与测试目录
 docker-compose.yml.bak*

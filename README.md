@@ -24,10 +24,19 @@ docker compose up -d
 
 然后执行 `./bootstrap.sh && docker compose up -d`。
 
-## Git 管理建议
+## Git 管理说明
 
-本目录 `.gitignore` 默认只跟踪部署模板：`docker-compose.yml`、`.env.example`、`bootstrap.sh`、
-`config/configuration.yml.example`、`README.md`。
+本仓库包含部署模板以及已验证可用的 `plugins/`、`themes/` 目录内容，`git clone` 后可直接获得完整插件和主题：
 
-不要把 `.env`、`config/configuration.yml`、`files/` 和运行上传文件提交到 Git。
-`plugins/` 与 `themes/` 建议各自从对应插件/主题仓库拉取或同步，不混入本实例仓库。
+- 已跟踪：`docker-compose.yml`、`.env.example`、`bootstrap.sh`、`config/configuration.yml.example`、`README.md`、`plugins/`、`themes/`
+- 不跟踪：`.env`、`config/configuration.yml`、`files/`、`backups/`、运行日志等
+
+新实例：
+
+```bash
+git clone <repo> redmine2
+cd redmine2
+cp .env.example .env   # 修改实例名、端口、DB 配置
+./bootstrap.sh
+docker compose up -d
+```

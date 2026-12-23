@@ -1,0 +1,212 @@
+/* Custom Field Image Preview */
+.cf-image-preview {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+  vertical-align: top;
+}
+
+.cf-image-preview-link {
+  display: inline-block;
+  line-height: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid #d7d7d7;
+  background: #fafafa;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.cf-image-preview-link:hover {
+  border-color: #169;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.cf-image-preview-thumb {
+  display: block;
+  max-width: var(--cf-thumb-size, 160px);
+  max-height: var(--cf-thumb-size, 160px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.cf-image-preview-caption {
+  font-size: 11px;
+  line-height: 1.3;
+  max-width: var(--cf-thumb-size, 160px);
+  word-break: break-all;
+}
+
+/* Keep issue list rows compact */
+table.list .cf-image-preview-thumb,
+table.issues .cf-image-preview-thumb {
+  max-height: var(--cf-list-max-height, 40px);
+  max-width: calc(var(--cf-list-max-height, 40px) * 1.5);
+}
+
+table.list .cf-image-preview-caption,
+table.issues .cf-image-preview-caption {
+  display: none;
+}
+
+/* Lightbox modal */
+.cf-lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.85);
+  box-sizing: border-box;
+}
+
+.cf-lightbox-overlay[hidden] {
+  display: none;
+}
+
+.cf-lightbox-toolbar {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 100000;
+}
+
+.cf-lightbox-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
+  background: rgba(30, 41, 59, 0.85);
+  color: #fff;
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.cf-lightbox-btn:hover {
+  background: rgba(51, 65, 85, 0.95);
+  color: #fff;
+}
+
+.cf-lightbox-counter {
+  color: #cbd5e1;
+  font-size: 13px;
+  margin-right: 4px;
+  user-select: none;
+}
+
+.cf-lightbox-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 100000;
+  width: 44px;
+  height: 56px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  background: rgba(30, 41, 59, 0.75);
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cf-lightbox-nav:hover {
+  background: rgba(51, 65, 85, 0.95);
+}
+
+.cf-lightbox-nav[hidden] {
+  display: none;
+}
+
+.cf-lightbox-prev {
+  left: 20px;
+}
+
+.cf-lightbox-next {
+  right: 20px;
+}
+
+.cf-lightbox-img {
+  max-width: 92vw;
+  max-height: 82vh;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+  background: #fff;
+}
+
+.cf-lightbox-pdf {
+  width: 84vw;
+  height: 82vh;
+  border: none;
+  border-radius: 4px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+  background: #fff;
+}
+
+.cf-lightbox-img[hidden],
+.cf-lightbox-pdf[hidden],
+.cf-lightbox-fallback[hidden] {
+  display: none;
+}
+
+.cf-lightbox-fallback {
+  max-width: 460px;
+  padding: 24px 28px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(15, 23, 42, 0.94);
+  color: #f8fafc;
+  text-align: center;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+}
+
+.cf-lightbox-fallback-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.cf-lightbox-fallback-desc {
+  margin: 0 0 18px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+
+.cf-lightbox-fallback-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cf-lightbox-btn-primary {
+  background: #2563eb;
+  border-color: #3b82f6;
+}
+
+.cf-lightbox-btn-primary:hover {
+  background: #1d4ed8;
+}
+
+.cf-lightbox-title {
+  margin-top: 12px;
+  color: #e2e8f0;
+  font-size: 13px;
+  max-width: 90vw;
+  text-align: center;
+  word-break: break-all;
+}

@@ -1,0 +1,36 @@
+<p>
+  <%= f.text_field(:regexp, size: 50, required: true, disabled: !custom_field.new_record?) %>
+  <em class="info">e.g. created_on: 2015-03-31, project: BBB (id: bbb), tracker: Bug (id: 1)</em>
+  <em class="info">{yyyy}-{0000} #=&gt; 2015-0001</em>
+  <em class="info">{yy}-{0000} #=&gt; 15-0001</em>
+  <em class="info">{YYYY}-{0000} #=&gt; 2014-0001</em>
+  <em class="info">{YY}-{0000} #=&gt; 14-0001</em>
+  <em class="info">{ISO}-{0000} #=&gt; 20150331-0001</em>
+  <em class="info">{project_name}-{tracker_name}-{0000} #=&gt; BBB-Bug-0001</em>
+  <em class="info">{project_id}-{tracker_id}-{0000} #=&gt; bbb-1-0001</em>
+</p>
+
+<%= f.hidden_field :is_required, value: '0' %>
+<%= f.hidden_field :visible, value: '1' %>
+<%= hidden_field_tag 'custom_field[role_ids][]', '' %>
+
+<%= javascript_tag do %>
+  (function() {
+    function hideUnusedCustomFieldOptions() {
+      var isRequired = document.querySelector('input[type="checkbox"]#custom_field_is_required');
+      if (isRequired && isRequired.parentElement) {
+        isRequired.parentElement.remove();
+      }
+      var visibleOn = document.querySelector('input[type="radio"]#custom_field_visible_on');
+      if (visibleOn && visibleOn.parentElement && visibleOn.parentElement.parentElement) {
+        visibleOn.parentElement.parentElement.remove();
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', hideUnusedCustomFieldOptions);
+    } else {
+      hideUnusedCustomFieldOptions();
+    }
+  })();
+<% end %>

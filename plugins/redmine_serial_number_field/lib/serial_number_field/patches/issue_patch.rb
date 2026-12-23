@@ -1,0 +1,42 @@
+module SerialNumberField
+  module Patches
+    module IssuePatch
+      extend ActiveSupport::Concern
+
+      included do
+        after_save :assign_serial_number!
+      end
+
+      def assign_serial_number!
+        serial_number_fields.each do |cf|
+          next if assigned_serial_number?(cf) && !copy?
+
+          target_custom_value = serial_number_custom_value(cf)
+          new_serial_number = cf.format.generate_value(cf, self)
+
+          if target_custom_value.present?
+            target_custom_value.update!(value: new_serial_number)
+          end
+        end
+      end
+
+      def assigned_serial_number?(cf)
+        serial_number_custom_value(cf)&.value.present?
+      end
+
+      def serial_number_custom_value(cf)
+        CustomValue.find_by(
+          custom_field_id: cf.id,
+          customized_type: 'Issue',
+          customized_id: id
+        )
+      end
+
+      def serial_number_fields
+        editable_custom_fields.select do |cf|
+          cf.field_format == SerialNumberField::Format::NAME
+        end
+      end
+    end
+  end
+end

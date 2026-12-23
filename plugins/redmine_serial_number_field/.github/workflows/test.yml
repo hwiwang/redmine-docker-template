@@ -1,0 +1,73 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - redmine: 5.1-stable
+            ruby: '3.2'
+          - redmine: 6.0-stable
+            ruby: '3.3'
+          - redmine: 6.1-stable
+            ruby: '3.4'
+          - redmine: 7.0-stable
+            ruby: '3.4'
+
+    steps:
+      - name: Clone Redmine (${{ matrix.redmine }})
+        run: |
+          git clone --depth 1 --branch ${{ matrix.redmine }} https://github.com/redmine/redmine.git redmine
+
+      - name: Checkout plugin
+        uses: actions/checkout@v6
+        with:
+          path: redmine/plugins/redmine_serial_number_field
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+
+      - name: Configure database (SQLite3)
+        working-directory: redmine
+        run: |
+          cat <<'EOF' > config/database.yml
+          test:
+            adapter: sqlite3
+            database: db/test.sqlite3
+          EOF
+
+      - name: Install dependencies
+        working-directory: redmine
+        run: |
+          bundle config set --local without 'development rmagick'
+          bundle install --jobs 4 --retry 3
+
+      - name: Migrate database
+        working-directory: redmine
+        env:
+          RAILS_ENV: test
+        run: |
+          bundle exec rake db:migrate
+
+      - name: Check Zeitwerk autoloading
+        working-directory: redmine
+        env:
+          RAILS_ENV: test
+        run: |
+          bundle exec rake zeitwerk:check
+
+      - name: Run plugin tests
+        working-directory: redmine
+        env:
+          RAILS_ENV: test
+        run: |
+          bundle exec rake redmine:plugins:test NAME=redmine_serial_number_field

@@ -37,7 +37,6 @@ if [ ! -f "$DEST/config/configuration.yml" ]; then
   echo "[INFO] 已创建 $DEST/config/configuration.yml，请按实际 SMTP 等配置修改"
 fi
 
-touch "$DEST/files/.gitkeep" "$DEST/plugins/.gitkeep" "$DEST/themes/.gitkeep"
 echo "[OK] 实例目录已准备完成: $DEST"
 echo "     files / plugins / themes / config/configuration.yml 均已存在"
 if [ -f .env ] && grep -q 'REDMINE_DB_PASSWORD=change-me' .env; then
