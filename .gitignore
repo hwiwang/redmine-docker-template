@@ -1,0 +1,21 @@
+# 实例运行数据与密钥（不要提交）
+.env
+files/
+plugins/
+themes/
+themes_backup/
+config/configuration.yml
+backups/
+*.tar.gz
+*.log
+
+# 实例初始化模板与脚本保留在版本库
+!docker-compose.yml
+!.env.example
+!bootstrap.sh
+!config/configuration.yml.example
+!README.md
+
+# compose 备份与测试目录
+docker-compose.yml.bak*
+plugin for test/

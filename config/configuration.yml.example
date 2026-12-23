@@ -1,0 +1,13 @@
+production:
+  delivery_method: :smtp
+  smtp_settings:
+    enable_starttls_auto: true
+    address: "smtp.example.com"
+    port: 587
+    domain: "example.com"
+    authentication: :login
+    user_name: "redmine@example.com"
+    password: "CHANGE_ME"
+    read_timeout: 300
+  gs_command: /usr/bin/gs
+  imagemagick_convert_command: /usr/bin/convert
