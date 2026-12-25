@@ -19,3 +19,9 @@ themes/**/.DS_Store
 # compose 备份与测试目录
 docker-compose.yml.bak*
 plugin for test/
+
+# RedmineUP 专有许可组件（包含禁止再分发的静态资源，请从官网自行下载安装）
+plugins/redmineup_tags/
+plugins/redmine_checklists/
+themes/a1/
+themes/circle/
